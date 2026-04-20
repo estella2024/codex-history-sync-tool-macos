@@ -2,7 +2,7 @@
 
 本仓库是 [GODGOD126/codex-history-sync-tool](https://github.com/GODGOD126/codex-history-sync-tool) 的 **macOS 图形界面变体**：`sync_backend.py` 与上游 **main 分支保持一致**（仅作格式整理），在 Windows 上请直接使用原版仓库与 `launch_ui.ps1`。
 
-一个用于恢复 Codex Desktop 本地历史对话显示的小工具。
+一个用于在不同 Provider/账号间重新挂载（Re-mounting）Codex 本地历史记录的同步工具。
 
 当你切换 API、provider 或登录方式之后，Codex Desktop 有时会出现「本地历史明明还在，但侧边栏看不到」的情况。这个工具会检查本机的本地历史数据库，并把旧线程重新挂到当前正在使用的 `model_provider` 下面。
 
@@ -21,11 +21,10 @@
 - 你切换了登录方式
 - 你确认本地历史文件还在，但 Codex Desktop 左侧历史列表变空了
 
-## 不适用的场景
+## 技术边界说明
 
-- 云端账号之间的聊天记录互相同步
-- 本地历史文件已经被删除
-- 不同电脑之间迁移聊天记录
+- 非数据恢复工具：若本地 state_5.sqlite 文件已被物理删除或损坏，本工具无法找回任何对话。
+- 仅限元数据修改：工具仅修改数据库中的 model_provider 字段，不涉及对话内容的抓取或重建。
 
 ## 运行环境（macOS）
 
