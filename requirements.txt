@@ -1,0 +1,2 @@
+# 与上游 sync_backend.py 一致：仅使用 Python 标准库（tkinter 随 Python 提供）。
+# 建议使用 Python 3.10+。
